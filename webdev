@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal AI Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #chat {
+            border: 1px solid #ccc;
+            min-height: 300px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 75%;
+            padding: 12px;
+        }
+
+        button {
+            padding: 12px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🤖 Personal AI Assistant</h1>
+
+<div id="chat">
+    <p><b>Assistant:</b> Hello! How can I help you?</p>
+</div>
+
+<input id="message" placeholder="Type your message...">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    if (input.value.trim() === "") return;
+
+    chat.innerHTML +=
+        "<p><b>You:</b> " + input.value + "</p>";
+
+    chat.innerHTML +=
+        "<p><b>Assistant:</b> I received your message!</p>";
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
